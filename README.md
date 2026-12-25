@@ -1,6 +1,6 @@
-# RURL: A firefox  Add-on for rotating through a list of websites
+# RURL: A firefox Add-on for rotating through a list of websites
 
-A Firefox add-on that automatically rotates through a list of websites in one tab. It is built for info and monitoring screens that run all day, for example a screen that shows a few news homepages one after the other.
+RURL (short for Rotate URL) is a Firefox add-on that automatically rotates through a list of websites in one tab. It is built for info and monitoring screens that run all day, for example a screen that shows a few news homepages one after the other.
 
 ## Features
 
@@ -25,7 +25,7 @@ A temporary add-on is removed when Firefox closes. To keep it installed permanen
 
 ## Usage
 
-1. Click the urlRotator icon in the toolbar. If you don't see it, open the extensions menu (puzzle icon) and pin it.
+1. Click the RURL icon in the toolbar. If you don't see it, open the extensions menu (puzzle icon) and pin it.
 2. Click **Settings**.
 3. Enter your URLs, one per line, as full addresses including `https://`.
 4. Set the minutes per page (1–10, default 2) and click **Save**.
@@ -50,7 +50,7 @@ If no URLs are saved, the add-on shows `https://www.wikipedia.com/`.
 | Path | Content |
 | --- | --- |
 | `manifest.json` | Add-on configuration and permissions |
-| `urlRotator-firefox.js` | Background script: runs the rotation |
+| `rurl.js` | Background script: runs the rotation |
 | `popup/` | Toolbar popup with start/stop and status |
 | `options/` | Settings page |
 | `icons/` | Add-on icon |
