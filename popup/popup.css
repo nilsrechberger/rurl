@@ -1,0 +1,132 @@
+/* RURL color scheme: neutral and minimal. Follows the system's light or dark mode.
+   Keep in sync with options/options.css. */
+:root {
+    color-scheme: light dark;     /* Lets Firefox draw scrollbars and form controls in light or dark too */
+    --bg: #ffffff;              /* Page background */
+    --text: #1f1f1f;            /* Main text */
+    --muted: #6b6b6b;           /* Secondary text and placeholders */
+    --border: #d0d0d0;          /* Borders and dividers */
+    --control: #f0f0f0;         /* Button background */
+    --control-hover: #e2e2e2;   /* Button background on hover */
+    --on: #1f1f1f;              /* Filled buttons (running state, primary action) */
+    --on-text: #ffffff;         /* Text and icons on --on */
+}
+
+/* Dark mode: same variables, swapped values. Everything below uses only the variables. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1f1f1f;
+        --text: #f2f2f2;
+        --muted: #a0a0a0;
+        --border: #3a3a3a;
+        --control: #2c2c2c;
+        --control-hover: #3a3a3a;
+        --on: #f2f2f2;
+        --on-text: #1f1f1f;
+    }
+}
+
+/* Popup layout: fixed width, everything stacked and centered */
+body {
+    margin: 0;
+    width: 240px;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.4 system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* "urlRotator" heading */
+.title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Round start/stop button: outlined when stopped, filled when running. */
+.power {
+    width: 80px;
+    height: 80px;
+    margin: 12px 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--control);
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.power:hover {
+    background: var(--control-hover);
+}
+
+/* Running state: popup.js sets aria-pressed="true" */
+.power[aria-pressed="true"] {
+    background: var(--on);
+    border-color: var(--on);
+    color: var(--on-text);
+}
+
+.power[aria-pressed="true"]:hover {
+    opacity: 0.85;
+}
+
+/* Power icon: drawn with lines in the button's text color */
+.power svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* "Running" / "Stopped" */
+.status {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Current site and countdown; min-height stops the popup from jumping when the text changes */
+.details {
+    margin: 0;
+    min-height: 36px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Divider between the controls and the Settings button */
+hr {
+    align-self: stretch;
+    margin: 6px 0;
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+/* Outlined button (Settings) */
+.secondary {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: var(--control);
+}
+
+/* Visible outline for keyboard users only (not on mouse click) */
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}

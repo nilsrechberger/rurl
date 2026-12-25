@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Add-on options page: URL list, minutes per page and a stop button -->
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>urlRotator settings</title>
+        <!-- Using the RURL color scheme -->
+        <link rel="stylesheet" href="options.css">
+    </head>
+
+    <body>
+
+        <div class="field">
+            <!-- Text field to add new URLs -->
+            <label for="urlList">One URL per line.</label>
+            <textarea id="urlList" rows="8" placeholder="URL to rotate over."></textarea>
+        </div>
+
+        <div class="field">
+            <!-- Number field for minutes on page -->
+            <label for="timeOnPage">Minutes per page.</label>
+            <!-- Avoiding aggressive requesting by setting min. minutes on Page on 1 -->
+            <!-- min and max must match minTimeOnPage/maxTimeOnPage in options.js and urlRotator-firefox.js -->
+            <input type="number" id="timeOnPage" min="1" max="10" step="1">
+        </div>
+
+        <div class="actions">
+            <!-- Save button for options and stop button to kill the process -->
+            <button id="saveButton" class="primary">Save</button>
+            <button id="stopButton" class="secondary">Stop</button>
+        </div>
+
+        <!-- Loaded last so the elements above already exist; extension pages allow no inline JS -->
+        <script src="options.js"></script>
+
+    </body>
+
+</html>

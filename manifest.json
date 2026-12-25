@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "urlRotator-firefox",
+  "version": "1.0.0",
+
+  "description": "A browser add-on for automatically rotating between multiple URLs.",
+
+  "icons": {
+    "96": "icons/rurl_icon.svg"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "urlRotator-firefox@nilsrechberger",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "background": {
+    "scripts": ["urlRotator-firefox.js"]
+  },
+
+  "action": {
+    "default_icon": {
+      "96": "icons/rurl_icon.svg"
+    },
+    "default_title": "urlRotator",
+    "default_popup": "popup/popup.html"
+  },
+
+  "permissions": ["storage", "alarms"],
+
+  "options_ui": {
+    "page": "options/options.html"
+  }
+}

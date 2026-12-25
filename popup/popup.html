@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Add-on popup: opens when clicking the toolbar icon -->
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>urlRotator</title>
+        <!-- Using the RURL color scheme -->
+        <link rel="stylesheet" href="popup.css">
+    </head>
+
+    <body>
+
+        <h1 class="title">RURL</h1>
+
+        <!-- Start/stop button; popup.js updates aria-pressed and aria-label to match the state -->
+        <button id="powerButton" class="power" aria-pressed="false" aria-label="Start rotation">
+            <!-- Power icon; aria-hidden because the button's aria-label already describes it -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v8" />
+                <path d="M7.05 6.4a8 8 0 1 0 9.9 0" />
+            </svg>
+        </button>
+
+        <!-- Status ("Running"/"Stopped") and details (current site and countdown), filled by popup.js -->
+        <p id="status" class="status">Loading …</p>
+        <p id="details" class="details"></p>
+
+        <hr>
+
+        <!-- Opens the options page -->
+        <button id="settingsButton" class="secondary">Settings</button>
+
+        <!-- Loaded last so the elements above already exist; extension pages allow no inline JS -->
+        <script src="popup.js"></script>
+
+    </body>
+
+</html>

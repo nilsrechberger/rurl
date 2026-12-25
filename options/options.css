@@ -1,0 +1,121 @@
+/* RURL color scheme, same as popup/popup.css. Follows the system's light or dark mode.
+   Keep both files in sync. */
+:root {
+    color-scheme: light dark;     /* Lets Firefox draw scrollbars and form controls in light or dark too */
+    --bg: #ffffff;              /* Page background */
+    --text: #1f1f1f;            /* Main text */
+    --muted: #6b6b6b;           /* Secondary text and placeholders */
+    --border: #d0d0d0;          /* Borders and dividers */
+    --control: #f0f0f0;         /* Button background */
+    --control-hover: #e2e2e2;   /* Button background on hover */
+    --on: #1f1f1f;              /* Filled buttons (running state, primary action) */
+    --on-text: #ffffff;         /* Text and icons on --on */
+}
+
+/* Dark mode: same variables, swapped values. Everything below uses only the variables. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1f1f1f;
+        --text: #f2f2f2;
+        --muted: #a0a0a0;
+        --border: #3a3a3a;
+        --control: #2c2c2c;
+        --control-hover: #3a3a3a;
+        --on: #f2f2f2;
+        --on-text: #1f1f1f;
+    }
+}
+
+/* Page layout: sections stacked with even spacing, not wider than 560px */
+body {
+    margin: 0;
+    padding: 16px;
+    max-width: 560px;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.4 system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* One form field: label above its input */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+}
+
+/* Shared look for the URL list and the minutes field */
+textarea,
+input {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+/* Monospace makes URLs easier to read; only vertical resizing */
+textarea {
+    resize: vertical;
+    font-family: ui-monospace, monospace;
+}
+
+/* Minutes field only needs room for two digits */
+input {
+    width: 80px;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+/* Save and Stop side by side */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Shared button shape */
+button {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Filled button (Save) */
+.primary {
+    background: var(--on);
+    border-color: var(--on);
+    color: var(--on-text);
+}
+
+.primary:hover {
+    opacity: 0.85;
+}
+
+/* Outlined button (Stop) */
+.secondary {
+    background: transparent;
+    color: var(--text);
+}
+
+.secondary:hover {
+    background: var(--control);
+}
+
+/* Visible outline for keyboard users only (not on mouse click) */
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
